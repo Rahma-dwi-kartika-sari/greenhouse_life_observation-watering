@@ -1,0 +1,10 @@
+{
+  "soil_sensors": [
+    {"sensor_key":"SM-01","adc_raw":2140,"moisture":62.4},
+    {"sensor_key":"SM-02","adc_raw":1820,"moisture":82.5},
+    {"sensor_key":"SM-03","adc_raw":3120,"moisture":38.5}
+  ],
+  "environment":{"temperature":27.8,"air_humidity":71.5},
+  "reservoir":{"available":true},
+  "actuator":{"pump_on":false,"mode":"automatic","rssi":-62}
+}
