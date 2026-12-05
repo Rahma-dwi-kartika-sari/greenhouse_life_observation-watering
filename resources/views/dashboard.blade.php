@@ -4,10 +4,36 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>GLOW — Greenhouse Life Observation & Watering</title>
+
+    <meta name="description" content="GLOW (Greenhouse Life Observation & Watering) merupakan sistem monitoring greenhouse berbasis IoT untuk memantau kelembapan tanah, suhu, kelembapan udara, dan penyiraman otomatis tanaman pakcoy.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://glowhouse.my.id/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GLOW — Greenhouse Life Observation & Watering">
+    <meta property="og:description" content="Sistem monitoring greenhouse berbasis IoT untuk memantau kondisi lingkungan dan penyiraman otomatis tanaman pakcoy.">
+    <meta property="og:url" content="https://glowhouse.my.id/">
+    <meta property="og:locale" content="id_ID">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GLOW — Greenhouse Life Observation & Watering">
+    <meta name="twitter:description" content="Monitoring kondisi greenhouse dan penyiraman otomatis berbasis IoT.">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
+
+<!--
+    GLOW DASHBOARD
+    Halaman utama sistem Greenhouse Life Observation & Watering.
+    Dashboard menampilkan data monitoring greenhouse, status perangkat,
+    riwayat kelembapan tanah, dan hasil analisis sistem pakar.
+-->
+
 <div class="app-shell" id="glowApp" data-default-device="ESP32-01">
 
     <header class="topbar">
@@ -30,6 +56,7 @@
         </div>
     </header>
 
+    <!-- AREA KONTEN UTAMA DASHBOARD -->
     <main class="page-content">
 
         <section class="intro">
@@ -420,7 +447,7 @@
         </section>
 
     </main>
-
+    <!-- FOOTER: INFORMASI VERSI DAN STATUS DASHBOARD -->
     <footer class="footer">
         <span>GLOW — Greenhouse Life Observation &amp; Watering • Versi v1.2.0 • Monitoring &amp; Otomasi Irigasi Pakcoy</span>
         <span id="footerStatus" class="footer-status"><i></i> Menyiapkan dashboard</span>

@@ -1,59 +1,187 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GLOW — Greenhouse Life Observation & Watering
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Website Performance Optimization**
 
-## About Laravel
+Website GLOW merupakan sistem monitoring greenhouse berbasis Internet of Things (IoT) yang dirancang untuk memantau kondisi lingkungan greenhouse dan mendukung penyiraman otomatis tanaman pakcoy.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Website:** https://glowhouse.my.id/
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Project Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Proyek ini berfokus pada pengujian dan optimasi performa website GLOW untuk meningkatkan kualitas pengalaman pengguna, kecepatan akses, serta optimasi mesin pencari (SEO).
 
-## Learning Laravel
+Pengujian dilakukan menggunakan Lighthouse dan k6 dengan membandingkan hasil Lighthouse sebelum dan sesudah optimasi.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 2. Technologies Used
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Laravel — Web application framework.
+- PHP — Backend programming language.
+- MySQL — Database management system.
+- HTML, CSS, JavaScript — Frontend development.
+- Google Lighthouse — Website performance auditing.
+- Grafana k6 — Load testing.
 
-## Laravel Sponsors
+## 3. Website Optimization
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Beberapa aspek yang menjadi fokus optimasi:
 
-### Premium Partners
+- **Browser Caching:** Mengoptimalkan penyimpanan cache pada file CSS dan JavaScript untuk mengurangi proses pengunduhan ulang.
+- **Render-Blocking CSS:** Evaluasi pemuatan CSS yang dapat memengaruhi proses rendering halaman.
+- **Forced Reflow:** Evaluasi proses rendering dan perubahan layout pada browser.
+- **SEO Optimization:** Menambahkan metadata SEO, meta description, robots, canonical URL, Open Graph, dan Twitter Card.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### SEO Metadata
 
-## Contributing
+Metadata yang diterapkan meliputi:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Meta description.
+- Robots: index, follow.
+- Canonical URL.
+- Open Graph metadata.
+- Twitter Card metadata.
 
-## Code of Conduct
+## 4. Testing Methodology
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### A. Lighthouse Testing
 
-## Security Vulnerabilities
+Pengujian Lighthouse dilakukan pada website yang telah di-hosting menggunakan HTTPS.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+URL pengujian: https://glowhouse.my.id/
 
-## License
+Pengujian dilakukan sebanyak tiga kali pada masing-masing perangkat:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Mobile: 3 pengujian.
+- Desktop: 3 pengujian.
+
+Kategori dan metrik yang diamati:
+
+- Performance.
+- Accessibility.
+- Best Practices.
+- SEO.
+- First Contentful Paint (FCP).
+- Largest Contentful Paint (LCP).
+- Total Blocking Time (TBT).
+- Cumulative Layout Shift (CLS).
+- Speed Index.
+
+### B. Load Testing with k6
+
+Load testing dilakukan menggunakan Grafana k6 dengan mengakses halaman utama website.
+
+Skenario pengujian:
+- Virtual Users: 5 VUs.
+- Durasi: 30 detik.
+- Target: https://glowhouse.my.id/
+- HTTP method: GET.
+- Validasi: HTTP status 200 dan konten respons tersedia.
+
+Perintah menjalankan pengujian:
+
+```bash
+k6 run tests/performance/glow-load-test.js
+```
+
+## 5. Lighthouse Results
+
+### A. Baseline — Before Optimization
+
+Rata-rata hasil pengujian sebelum optimasi:
+
+| Metric | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 99 | 99.67 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 91 | 91 |
+| FCP | 1.60 s | 0.60 s |
+| LCP | 1.60 s | 0.60 s |
+| TBT | 23.33 ms | 0 ms |
+| CLS | 0 | 0 |
+| Speed Index | 1.97 s | 0.93 s |
+
+### B. After Optimization
+
+Rata-rata hasil pengujian setelah optimasi:
+
+| Metric | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 99.33 | 99.33 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 100 |
+| FCP | 1.67 s | 0.67 s |
+| LCP | 1.67 s | 0.67 s |
+| TBT | 10 ms | 0 ms |
+| CLS | 0 | 0 |
+| Speed Index | 1.90 s | 0.80 s |
+
+### C. Performance Analysis
+
+Hasil pengujian menunjukkan bahwa skor SEO meningkat dari 91 menjadi 100 pada perangkat Mobile maupun Desktop.
+
+Skor Performance tetap berada pada kategori sangat baik, dengan rata-rata 99.33 pada kedua perangkat setelah optimasi.
+
+Nilai CLS tetap 0, sedangkan TBT mengalami penurunan pada pengujian Mobile dan tetap 0 pada Desktop.
+
+## 6. Load Testing Results
+
+Hasil load testing k6 yang tersimpan:
+
+| Metric | Result |
+|---|---:|
+| Virtual Users | 5 |
+| Duration | 30 seconds |
+| HTTP Requests | 97 |
+| Average Response Time | 579.43 ms |
+| Minimum Response Time | 272.36 ms |
+| Median Response Time | 478.17 ms |
+| Maximum Response Time | 1.24 s |
+| P90 | 1.00 s |
+| P95 | 1.20 s |
+| HTTP Request Failed | 0% |
+| Checks Succeeded | 194/194 (100%) |
+
+**Testing limitation:** Load testing k6 sebelum optimasi belum dilakukan. Oleh karena itu, hasil tersebut merupakan pengujian kondisi website saat ini dan belum dapat digunakan sebagai perbandingan kuantitatif before-after.
+
+## 7. Repository Branches
+
+Repository menggunakan dua branch utama untuk membedakan kondisi website:
+
+| Branch | Description |
+|---|---|
+| `baseline` | Versi awal website sebelum optimasi. |
+| `optimized` | Versi website setelah optimasi dan penambahan file pengujian performa. |
+
+## 8. Project Structure
+
+```text
+greenhouse_life_observation-watering/
+│
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+│   └── views/
+│       └── dashboard.blade.php
+├── routes/
+├── tests/
+│   └── performance/
+│       ├── glow-load-test.js
+│       └── results/
+│           └── load-test-current.json
+│
+├── README.md
+├── composer.json
+└── package.json
+```
+
+## 9. Conclusion
+
+Berdasarkan hasil pengujian, optimasi website GLOW menunjukkan peningkatan pada aspek SEO, sementara performa website tetap berada pada kategori sangat baik.
+
+Pengujian Lighthouse memberikan gambaran kualitas website sebelum dan sesudah optimasi, sedangkan k6 digunakan untuk mengamati respons server terhadap sejumlah permintaan secara bersamaan.
+
+Pengujian load testing sebelum optimasi belum tersedia sehingga perbandingan kuantitatif untuk aspek tersebut belum dapat dilakukan.
