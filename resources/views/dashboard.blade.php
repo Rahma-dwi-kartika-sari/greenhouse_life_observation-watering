@@ -4,7 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>GLOW — Greenhouse Life Observation & Watering</title>
+
+    <meta name="description" content="GLOW (Greenhouse Life Observation & Watering) merupakan sistem monitoring greenhouse berbasis IoT untuk memantau kelembapan tanah, suhu, kelembapan udara, dan penyiraman otomatis tanaman pakcoy.">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://glowhouse.my.id/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GLOW — Greenhouse Life Observation & Watering">
+    <meta property="og:description" content="Sistem monitoring greenhouse berbasis IoT untuk memantau kondisi lingkungan dan penyiraman otomatis tanaman pakcoy.">
+    <meta property="og:url" content="https://glowhouse.my.id/">
+    <meta property="og:locale" content="id_ID">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GLOW — Greenhouse Life Observation & Watering">
+    <meta name="twitter:description" content="Monitoring kondisi greenhouse dan penyiraman otomatis berbasis IoT.">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
